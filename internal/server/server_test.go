@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -270,8 +271,8 @@ func TestSearchToolReturnsStructuredContent(t *testing.T) {
 	if !ok {
 		t.Fatalf("StructuredContent type = %T, want map", res.StructuredContent)
 	}
-	if total, _ := sc["total"].(float64); total != 1 {
-		t.Errorf("total = %v, want 1", sc["total"])
+	if total, ok := sc["total"].(json.Number); !ok || total != "1" {
+		t.Errorf("total = %v (%T), want 1", sc["total"], sc["total"])
 	}
 }
 
